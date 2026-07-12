@@ -4,14 +4,14 @@ import { useState } from "react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Maryam Bornoma" },
+      { title: "Contact — David Atteh" },
       {
         name: "description",
         content:
-          "Contact Maryam Bornoma — architect and environmental designer based in Nigeria, working remotely with clients across the country.",
+          "Contact David Atteh — architect based in Abuja, Nigeria, working with International Eco Solutions on climate-responsive projects.",
       },
-      { property: "og:title", content: "Contact — Maryam Bornoma" },
-      { property: "og:description", content: "Begin a conversation about architecture and interior projects." },
+      { property: "og:title", content: "Contact — David Atteh" },
+      { property: "og:description", content: "Begin a conversation about a residential, commercial or climate-responsive project." },
     ],
   }),
   component: Contact,
@@ -36,7 +36,7 @@ function Contact() {
       `${message}\n`;
 
     window.location.href =
-      `mailto:maryambornoma20@gmail.com?subject=${encodeURIComponent(subject)}` +
+      `mailto:davidatteh2015@gmail.com?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -46,31 +46,32 @@ function Contact() {
       <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24 grid lg:grid-cols-12 gap-16">
         <div className="lg:col-span-6">
           <p className="eyebrow">Correspondence</p>
-          <h1 className="mt-6 font-display text-5xl lg:text-7xl font-light leading-[0.95] tracking-[-0.03em]">
-            Begin a <em className="text-gold not-italic">conversation.</em>
+          <h1 className="mt-6 font-display text-5xl lg:text-7xl leading-[1] tracking-[-0.02em]">
+            Begin a <em className="text-clay">conversation.</em>
           </h1>
           <p className="mt-8 text-lg text-muted-foreground max-w-md leading-relaxed">
             Every enquiry is answered personally. Tell me a little about the
-            site, the people the building must hold, and the kind of life
-            you imagine inside it.
+            site, the brief, and the climate the building has to live in.
           </p>
 
           <dl className="mt-14 space-y-8">
             {[
-              ["Email", "maryambornoma20@gmail.com", "mailto:maryambornoma20@gmail.com"],
-              ["Telephone", "+234 903 251 0566", "tel:+2349032510566"],
-              ["Based in", "Nigeria · Remote", null],
+              ["Personal", "davidatteh2015@gmail.com", "mailto:davidatteh2015@gmail.com"],
+              ["Practice", "enquiries@internationalecosolutions.com.au", "mailto:enquiries@internationalecosolutions.com.au"],
+              ["Telephone", "+234 813 297 1848", "tel:+2348132971848"],
+              ["Based in", "Abuja, Nigeria", null],
+              ["Company", "International Eco Solutions", null],
             ].map(([k, v, href]) => (
               <div key={k} className="border-t border-border pt-4 grid grid-cols-[auto_1fr] gap-6 items-baseline">
                 <dt className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground w-32">
                   {k}
                 </dt>
                 {href ? (
-                  <dd className="font-display text-xl text-gold break-all">
+                  <dd className="font-display text-xl text-clay break-all">
                     <a href={href as string} className="hover:underline">{v}</a>
                   </dd>
                 ) : (
-                  <dd className="font-display text-xl text-gold">{v}</dd>
+                  <dd className="font-display text-xl text-clay">{v}</dd>
                 )}
               </div>
             ))}
@@ -82,7 +83,7 @@ function Contact() {
           onSubmit={handleSubmit}
         >
           <p className="eyebrow">Enquiry</p>
-          <h2 className="mt-3 font-display text-2xl">Write to the studio.</h2>
+          <h2 className="mt-3 font-display text-3xl">Write to the studio.</h2>
           <div className="mt-10 grid gap-8">
             <Field label="Name" name="name" />
             <Field label="Email" name="email" type="email" />
@@ -94,19 +95,19 @@ function Contact() {
               <textarea
                 name="message"
                 rows={5}
-                className="mt-3 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-base resize-none transition-colors"
+                className="mt-3 w-full bg-transparent border-b border-border focus:border-clay outline-none py-2 text-base resize-none transition-colors"
               />
             </div>
             <button
               type="submit"
-              className="mt-4 group inline-flex items-center gap-3 text-sm tracking-[0.25em] uppercase text-gold w-fit"
+              className="mt-4 group inline-flex items-center gap-3 text-sm tracking-[0.25em] uppercase text-clay w-fit"
             >
               Send enquiry
-              <span className="h-px w-12 bg-gold transition-all group-hover:w-20" />
+              <span className="h-px w-12 bg-clay transition-all group-hover:w-20" />
             </button>
             {sent && (
               <p className="text-xs text-muted-foreground">
-                Your email app should have opened with the message ready to send. If nothing happened, please email <a className="text-gold hover:underline" href="mailto:maryambornoma20@gmail.com">maryambornoma20@gmail.com</a> directly.
+                Your email app should have opened with the message ready to send. If nothing happened, please email <a className="text-clay hover:underline" href="mailto:davidatteh2015@gmail.com">davidatteh2015@gmail.com</a> directly.
               </p>
             )}
           </div>
@@ -126,7 +127,7 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
         id={name}
         name={name}
         type={type}
-        className="mt-3 w-full bg-transparent border-b border-border focus:border-gold outline-none py-2 text-base transition-colors"
+        className="mt-3 w-full bg-transparent border-b border-border focus:border-clay outline-none py-2 text-base transition-colors"
       />
     </div>
   );

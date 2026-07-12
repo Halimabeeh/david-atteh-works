@@ -1,30 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/logistics-aerial-sunset.jpg.asset.json";
-import p1 from "@/assets/logistics-aerial-day.jpg.asset.json";
-import p2 from "@/assets/kitchen-interior.jpg.asset.json";
-import p3 from "@/assets/logistics-walkway.jpg.asset.json";
-import p4 from "@/assets/logistics-loading.jpg.asset.json";
+import heroAsset from "@/assets/david/futuless-front.jpg.asset.json";
+import p1 from "@/assets/david/futuless-angle-01.jpg.asset.json";
+import p2 from "@/assets/david/futuless-driveway.jpg.asset.json";
+import p3 from "@/assets/david/futuless-aerial.jpg.asset.json";
+import p4 from "@/assets/david/futuless-facade-detail.jpg.asset.json";
 
 const hero = heroAsset.url;
-const project1 = p1.url;
-const project2 = p2.url;
-const project3 = p3.url;
-const project4 = p4.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Maryam Bornoma — Architect & Environmental Designer" },
+      { title: "David Atteh — Architect · Climate-Responsive Design" },
       {
         name: "description",
         content:
-          "Independent architectural practice in Nigeria — logistics facilities, residences and interiors by Maryam Bornoma.",
+          "Architect based in Abuja working with International Eco Solutions on residential, commercial and climate-responsive projects across Nigeria.",
       },
-      { property: "og:title", content: "Maryam Bornoma — Architect" },
+      { property: "og:title", content: "David Atteh — Architect" },
       {
         property: "og:description",
-        content:
-          "Architecture and interior design rooted in Nigeria.",
+        content: "Selected works, climate-responsive research, and studio profile.",
       },
       { property: "og:image", content: hero },
       { name: "twitter:image", content: hero },
@@ -33,221 +28,171 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const featured = [
-  {
-    no: "01",
-    title: "Logistics & Transport Complex",
-    place: "Nigeria",
-    year: "2025",
-    type: "Industrial",
-    img: project1,
-  },
-  {
-    no: "02",
-    title: "Monochrome Kitchen",
-    place: "Nigeria",
-    year: "2025",
-    type: "Interior",
-    img: project2,
-  },
-  {
-    no: "03",
-    title: "Fleet Pavilion — Walkway",
-    place: "Nigeria",
-    year: "2025",
-    type: "Civic",
-    img: project3,
-  },
-  {
-    no: "04",
-    title: "Loading Bay — Sunset Study",
-    place: "Nigeria",
-    year: "2025",
-    type: "Commercial",
-    img: project4,
-  },
+const shots = [
+  { no: "01", title: "Volumetric Corner", type: "Facade study", img: p1.url },
+  { no: "02", title: "Approach & Driveway", type: "Entry sequence", img: p2.url },
+  { no: "03", title: "Roofline Aerial", type: "Site geometry", img: p3.url },
+  { no: "04", title: "Balcony Detail", type: "Facade detail", img: p4.url },
 ];
 
 function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative min-h-screen flex flex-col">
-        <div className="absolute inset-0">
-          <img
-            src={hero}
-            alt="Concrete villa at dusk with glowing golden interior light"
-            width={1920}
-            height={1080}
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/30 to-background" />
-        </div>
-
-        <div className="relative flex-1 flex items-end pt-32 pb-20">
-          <div className="mx-auto max-w-7xl w-full px-6 lg:px-10 grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8">
-              <p className="eyebrow">Nigeria</p>
-              <h1 className="mt-6 font-display text-5xl sm:text-7xl lg:text-8xl font-light leading-[0.95] tracking-[-0.03em]">
-                Architecture
-                <br />
-                of <em className="text-gold not-italic font-normal">earth</em>,
-                <br />
-                light & intention.
-              </h1>
-            </div>
-            <div className="lg:col-span-4 lg:pt-32 flex flex-col justify-end gap-6">
-              <p className="text-base text-muted-foreground leading-relaxed max-w-sm">
-                Maryam Bornoma is a Fulani Muslim architect and environmental
-                designer working from northern Nigeria — drawing buildings,
-                interiors and master plans for clients across the region.
-              </p>
+      {/* Hero — asymmetric, editorial */}
+      <section className="relative pt-28 pb-16 lg:pt-40 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <p className="eyebrow">Abuja · Practice folio 2026</p>
+            <h1 className="mt-8 font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-[-0.02em]">
+              Buildings drawn <em className="text-clay">for the</em> climate they stand in.
+            </h1>
+            <p className="mt-8 text-lg text-muted-foreground max-w-md leading-relaxed">
+              David Atteh is an architect based in Abuja. Through
+              <span className="text-clay"> International Eco Solutions</span>, he
+              designs residential and commercial buildings shaped by passive
+              cooling, daylight and the long dry heat of the Nigerian sun.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-8 items-center text-sm">
               <Link
                 to="/projects"
-                className="group inline-flex items-center gap-3 text-sm tracking-[0.2em] uppercase text-gold w-fit"
+                className="group inline-flex items-center gap-3 tracking-[0.25em] uppercase text-clay"
               >
-                <span className="h-px w-10 bg-gold transition-all group-hover:w-16" />
+                <span className="h-px w-10 bg-clay transition-all group-hover:w-16" />
                 Selected Works
+              </Link>
+              <Link
+                to="/contact"
+                className="tracking-[0.25em] uppercase text-muted-foreground hover:text-clay transition-colors"
+              >
+                Begin a brief →
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Bottom ticker */}
-        <div className="relative border-t border-border bg-background/80 backdrop-blur">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            <span>Folio · 2026</span>
-            <span className="hidden sm:inline">Industrial · Residential · Interior</span>
-            <span className="text-gold">Nigeria</span>
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <div className="relative overflow-hidden aspect-[4/5] bg-ink">
+              <img
+                src={hero}
+                alt="Block of flats at Futuless Manor Estate, Lifecamp, Abuja — front elevation"
+                width={1600}
+                height={2000}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="mt-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="text-clay">— Featured</span> · Block of Flats, Futuless Manor Estate, Lifecamp, Abuja
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Featured — magazine layout */}
+      {/* Ticker */}
+      <div className="border-y border-border">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+          <span>Residential</span>
+          <span className="hidden sm:inline">Commercial</span>
+          <span className="hidden sm:inline">Climate-responsive</span>
+          <span className="text-clay">HSE · Construction supervision</span>
+        </div>
+      </div>
+
+      {/* Featured project — magazine grid */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 py-24 lg:py-32">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Folio</p>
-            <h2 className="mt-4 font-display text-4xl lg:text-5xl font-light leading-tight">
-              Selected
+        <div className="grid lg:grid-cols-12 gap-10 mb-14">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Featured</p>
+            <h2 className="mt-4 font-display text-5xl lg:text-6xl leading-[1] tracking-[-0.02em]">
+              Block of Flats
               <br />
-              <span className="text-gold">works.</span>
+              <em className="text-clay">Futuless Manor.</em>
             </h2>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6 flex items-end">
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              A selection of recent work — logistics architecture, residential
-              interiors and master plans that translate the climate, culture
-              and rhythm of northern Nigeria into built form.
+          <div className="lg:col-span-6 lg:col-start-7 flex items-end">
+            <p className="text-lg leading-relaxed text-foreground/80">
+              A contemporary residential block at Futuless Manor Estate,
+              Lifecamp, Abuja — organised around cantilevered balconies,
+              stone-clad service cores and a rhythm of timber-lined
+              openings that soften the west-facing sun.
             </p>
           </div>
         </div>
 
-        {/* Featured large + side */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-          <article className="lg:col-span-8 group">
-            <div className="relative overflow-hidden bg-ink aspect-[4/5] lg:aspect-[4/4.5]">
-              <img
-                src={featured[0].img}
-                alt={featured[0].title}
-                width={1280}
-                height={1600}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
-              />
-              <span className="absolute top-6 left-6 text-xs tracking-[0.3em] text-gold-soft">
-                — {featured[0].no}
-              </span>
-            </div>
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                  {featured[0].type} · {featured[0].place}
-                </p>
-                <h3 className="mt-2 font-display text-3xl lg:text-4xl font-medium">
-                  {featured[0].title}
-                </h3>
+        <div className="grid grid-cols-6 gap-3 sm:gap-5">
+          {shots.map((s, i) => (
+            <article
+              key={s.no}
+              className={`group ${
+                i === 0
+                  ? "col-span-6 lg:col-span-4 lg:row-span-2"
+                  : "col-span-3 lg:col-span-2"
+              }`}
+            >
+              <div
+                className={`relative overflow-hidden bg-ink ${
+                  i === 0 ? "aspect-[4/5]" : "aspect-square"
+                }`}
+              >
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
+                />
+                <span className="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-background bg-clay/90 px-2 py-1">
+                  — {s.no}
+                </span>
               </div>
-              <span className="font-display text-xl text-gold">{featured[0].year}</span>
-            </div>
-          </article>
-
-          <div className="lg:col-span-4 flex flex-col gap-10">
-            {featured.slice(1).map((p) => (
-              <article key={p.no} className="group">
-                <div className="relative overflow-hidden bg-ink aspect-[5/4]">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    width={1280}
-                    height={900}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-gold-soft">
-                    — {p.no}
-                  </span>
-                </div>
-                <div className="mt-4 flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">
-                      {p.type} · {p.place}
-                    </p>
-                    <h3 className="mt-1 font-display text-xl font-medium truncate">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <span className="font-display text-sm text-gold shrink-0">{p.year}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+              <div className="mt-3">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                  {s.type}
+                </p>
+                <h3 className="mt-1 font-display text-lg lg:text-xl">{s.title}</h3>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div className="mt-16 flex justify-end">
+        <div className="mt-14 flex justify-end">
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-3 text-sm tracking-[0.25em] uppercase text-foreground hover:text-gold transition-colors"
+            className="group inline-flex items-center gap-3 text-sm tracking-[0.25em] uppercase text-foreground hover:text-clay transition-colors"
           >
-            All projects
-            <span className="h-px w-12 bg-foreground group-hover:bg-gold transition-all group-hover:w-20" />
+            See the full project & plans
+            <span className="h-px w-12 bg-foreground group-hover:bg-clay transition-all group-hover:w-20" />
           </Link>
         </div>
       </section>
 
-      {/* Manifesto strip */}
+      {/* Manifesto */}
       <section className="border-y border-border bg-ink">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-24 lg:py-32 grid lg:grid-cols-12 gap-10">
-          <p className="eyebrow lg:col-span-2">Manifesto</p>
-          <blockquote className="lg:col-span-10 font-display text-3xl lg:text-5xl font-light leading-[1.15] tracking-tight">
-            “To design here is to listen — to the harmattan, to the call of
-            prayer, to the slow geometry of a courtyard in late{" "}
-            <span className="text-gold italic">afternoon.</span>”
+          <p className="eyebrow lg:col-span-2">Position</p>
+          <blockquote className="lg:col-span-10 font-display text-3xl lg:text-5xl leading-[1.2] tracking-[-0.01em]">
+            "Architecture in a hot climate is a quiet negotiation with the sun —
+            passive strategies, deep shadow, and the long
+            <em className="text-clay"> patience</em> of thoroughly built things."
             <footer className="mt-8 text-xs uppercase tracking-[0.3em] text-muted-foreground not-italic font-sans">
-              — Maryam Bornoma
+              — David Atteh · International Eco Solutions
             </footer>
           </blockquote>
         </div>
       </section>
 
-      {/* Recognition */}
+      {/* On the record */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <p className="eyebrow">Education & Practice</p>
-            <h2 className="mt-4 font-display text-3xl font-light">
-              On the record.
-            </h2>
+            <p className="eyebrow">On the record</p>
+            <h2 className="mt-4 font-display text-4xl">Study & practice.</h2>
           </div>
           <ul className="lg:col-span-8 divide-y divide-border border-t border-border">
             {[
-              ["—", "Double Honours, B.Sc. Architecture & Environmental Design", "Modibbo Adama University, Yola"],
-              ["2025", "Logistics & Transport Complex", "Nigeria"],
-              ["2025", "Monochrome Kitchen — Residential Interior", "Nigeria"],
-              ["—", "Fulani Muslim Nigerian woman in architecture", "Breaking the stereotype"],
+              ["In progress", "M.Sc. Architecture — Climate-Responsive Design", "Yobe State Secretariat thesis"],
+              ["—", "B.Tech. Architecture (2:1)", "Modibbo Adama University, Yola"],
+              ["—", "NYSC — Professional experience", "Lenzo Homes Ltd"],
+              ["2026", "Block of Flats · Futuless Manor Estate", "Lifecamp, Abuja"],
             ].map(([y, t, p]) => (
               <li key={t} className="grid grid-cols-[auto_1fr_auto] items-baseline gap-6 py-5">
-                <span className="font-display text-gold tabular-nums w-14">{y}</span>
+                <span className="font-display text-clay tabular-nums w-24 italic">{y}</span>
                 <span className="text-base">{t}</span>
                 <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground hidden sm:inline">
                   {p}
