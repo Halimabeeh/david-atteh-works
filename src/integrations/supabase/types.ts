@@ -20,6 +20,8 @@ export type Database = {
           created_at: string
           id: string
           image_url: string
+          location: string
+          pdf_url: string | null
           sort_order: number
           title: string
         }
@@ -28,6 +30,8 @@ export type Database = {
           created_at?: string
           id?: string
           image_url: string
+          location?: string
+          pdf_url?: string | null
           sort_order?: number
           title: string
         }
@@ -36,6 +40,8 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string
+          location?: string
+          pdf_url?: string | null
           sort_order?: number
           title?: string
         }
