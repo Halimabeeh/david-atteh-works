@@ -131,7 +131,13 @@ function Admin() {
       if (form.pdfFile) pdf_url = await uploadToBucket(form.pdfFile, "pdf");
 
       if (editingId) {
-        const patch: Record<string, unknown> = {
+        const patch: {
+          title: string;
+          caption: string;
+          location: string;
+          image_url?: string;
+          pdf_url?: string;
+        } = {
           title: form.title.trim(),
           caption: form.caption.trim(),
           location: form.location.trim(),
