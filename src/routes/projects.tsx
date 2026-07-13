@@ -1,14 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import front from "@/assets/david/futuless-front.jpg.asset.json";
-import angle from "@/assets/david/futuless-angle-01.jpg.asset.json";
-import facade from "@/assets/david/futuless-facade-detail.jpg.asset.json";
-import rear from "@/assets/david/futuless-rear.jpg.asset.json";
-import driveway from "@/assets/david/futuless-driveway.jpg.asset.json";
-import entrance from "@/assets/david/futuless-entrance.jpg.asset.json";
-import aerial from "@/assets/david/futuless-aerial.jpg.asset.json";
-import planFirst from "@/assets/david/futuless-plan-first.jpg.asset.json";
-import planSecond from "@/assets/david/futuless-plan-second.jpg.asset.json";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -27,23 +20,32 @@ export const Route = createFileRoute("/projects")({
   component: Projects,
 });
 
-const gallery = [
-  { img: front.url, caption: "Front elevation" },
-  { img: angle.url, caption: "Corner volumetric study" },
-  { img: entrance.url, caption: "Entrance & balcony detail" },
-  { img: driveway.url, caption: "Driveway & entry sequence" },
-  { img: facade.url, caption: "Facade detail — timber & stone" },
-  { img: rear.url, caption: "Rear elevation" },
-  { img: aerial.url, caption: "Aerial — roof geometry" },
-];
-
-const plans = [
-  { title: "First Floor Plan", img: planFirst.url },
-  { title: "Second Floor Plan", img: planSecond.url },
-];
+type ProjectRow = {
+  id: string;
+  title: string;
+  caption: string;
+  location: string;
+  image_url: string;
+  pdf_url: string | null;
+  sort_order: number;
+};
 
 function Projects() {
+  const [projects, setProjects] = useState<ProjectRow[]>([]);
+  const [loading, setLoading] = useState(true);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from("projects")
+      .select("*")
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: false })
+      .then(({ data }) => {
+        setProjects((data ?? []) as ProjectRow[]);
+        setLoading(false);
+      });
+  }, []);
 
   const close = useCallback(() => setLightbox(null), []);
   const next = useCallback(
@@ -70,7 +72,7 @@ function Projects() {
     };
   }, [lightbox, close, next, prev]);
 
-  const allImages = gallery.map((g) => g.img);
+  const allImages = projects.map((p) => p.image_url);
 
   return (
     <div className="pt-32">
@@ -79,130 +81,66 @@ function Projects() {
         <h1 className="mt-6 font-display text-6xl lg:text-8xl leading-[0.95] tracking-[-0.02em] max-w-4xl">
           A catalogue of <em className="text-clay">built</em> & in-progress works.
         </h1>
+        <p className="mt-8 max-w-2xl text-foreground/75 leading-relaxed">
+          Residential and mixed-use commissions across Abuja — renders, floor
+          plans and site layouts. Click any image to view it full-size.
+        </p>
       </header>
 
-      {/* Project 01 — Futuless Manor */}
-      <article className="border-t border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5">
-            <div className="flex items-baseline gap-4 text-xs uppercase tracking-[0.3em] text-clay">
-              <span>— 01</span>
-              <span className="text-muted-foreground">Residential · Block of Flats</span>
-            </div>
-            <h2 className="mt-4 font-display text-4xl lg:text-5xl leading-[1.05]">
-              Block of Flats at{" "}
-              <em className="text-clay">Futuless Manor</em> Estate.
-            </h2>
-            <p className="mt-3 text-muted-foreground">Lifecamp, Abuja</p>
-            <p className="mt-8 leading-relaxed text-foreground/85 max-w-md">
-              A contemporary residential block of flats designed around a
-              central circulation core with paired units per floor. Cantilevered
-              balconies, timber-lined openings and stone-clad accents give
-              the elevation depth and shade against the strong Abuja sun.
-              Interiors follow a generous, symmetrical plan with dedicated
-              lounges, dining, kitchens and en-suite bedrooms across the
-              first and second floors.
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16">
+          {loading ? (
+            <p className="text-sm text-muted-foreground">Loading works…</p>
+          ) : projects.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No works published yet.
             </p>
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-6 text-sm">
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Location</dt>
-                <dd className="mt-2 font-display text-lg text-clay">Abuja</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Year</dt>
-                <dd className="mt-2 font-display text-lg">2026</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Status</dt>
-                <dd className="mt-2 font-display text-lg">Visualised</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="lg:col-span-7">
-            <button
-              type="button"
-              onClick={() => setLightbox({ images: allImages, index: 0 })}
-              className="relative overflow-hidden aspect-[4/5] w-full bg-ink cursor-zoom-in group"
-            >
-              <img
-                src={front.url}
-                alt="Block of flats at Futuless Manor Estate — front elevation"
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-[1.03]"
-              />
-            </button>
-            <div className="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-2">
-              {gallery.slice(1).map((g, gi) => (
-                <button
-                  type="button"
-                  key={g.img}
-                  onClick={() => setLightbox({ images: allImages, index: gi + 1 })}
-                  className="relative overflow-hidden aspect-square bg-ink cursor-zoom-in group/thumb"
-                  aria-label={g.caption}
-                >
-                  <img
-                    src={g.img}
-                    alt={g.caption}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
-                  />
-                </button>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
+              {projects.map((p, i) => (
+                <article key={p.id} className="group">
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ images: allImages, index: i })}
+                    className="relative block w-full aspect-[4/5] bg-ink overflow-hidden cursor-zoom-in"
+                  >
+                    <img
+                      src={p.image_url}
+                      alt={p.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
+                    />
+                  </button>
+                  <div className="mt-5">
+                    <div className="flex items-baseline gap-3 text-[10px] uppercase tracking-[0.3em] text-clay">
+                      <span>— {String(i + 1).padStart(2, "0")}</span>
+                      {p.location && (
+                        <span className="text-muted-foreground">{p.location}</span>
+                      )}
+                    </div>
+                    <h2 className="mt-3 font-display text-2xl leading-snug">
+                      {p.title}
+                    </h2>
+                    {p.caption && (
+                      <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
+                        {p.caption}
+                      </p>
+                    )}
+                    {p.pdf_url && (
+                      <a
+                        href={p.pdf_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-4 inline-block text-[10px] uppercase tracking-[0.3em] text-clay hover:underline"
+                      >
+                        Download PDF ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
-          </div>
-        </div>
-      </article>
-
-      {/* Floor plans */}
-      <section className="border-t border-border bg-ink/60">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
-          <div className="grid lg:grid-cols-12 gap-10 mb-14">
-            <div className="lg:col-span-4">
-              <p className="eyebrow">Floor plans</p>
-            </div>
-            <div className="lg:col-span-8">
-              <h2 className="font-display text-4xl lg:text-6xl leading-[1.05] tracking-[-0.02em]">
-                Symmetrical <em className="text-clay">paired-unit</em> planning.
-              </h2>
-              <p className="mt-6 max-w-2xl text-foreground/75 leading-relaxed">
-                Two mirrored apartments share a central staircase and lift
-                core. Each unit steps from a lounge and formal dining into
-                the kitchen and private bedroom wing. Click any plan to view
-                it in detail.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {plans.map((p, i) => (
-              <button
-                key={p.title}
-                type="button"
-                onClick={() => setLightbox({ images: plans.map((x) => x.img), index: i })}
-                className="group block border border-border bg-background hover:border-clay transition-colors text-left"
-              >
-                <div className="relative overflow-hidden aspect-[16/10] bg-white">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="p-5 flex items-start justify-between gap-4 border-t border-border">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-clay">
-                      Futuless Manor · Residential
-                    </p>
-                    <h3 className="mt-2 font-display text-xl leading-snug">{p.title}</h3>
-                  </div>
-                  <span className="font-display text-xs uppercase tracking-[0.25em] text-muted-foreground group-hover:text-clay whitespace-nowrap mt-1">
-                    View ↗
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
+          )}
         </div>
       </section>
 
