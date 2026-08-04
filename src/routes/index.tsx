@@ -187,8 +187,8 @@ function Home() {
           <ul className="lg:col-span-8 divide-y divide-border border-t border-border">
             {[
               ["In progress", "M.Sc. Architecture — Climate-Responsive Design", "Yobe State Secretariat thesis"],
-              ["—", "B.Tech. Architecture (2:1)", "Modibbo Adama University, Yola"],
-              ["—", "NYSC — Professional experience", "Lenzo Homes Ltd"],
+              ["2023", "B.Tech. Architecture (2:1)", "Modibbo Adama University, Yola"],
+              ["2024", "NYSC — Professional experience", "Lenzo Homes Ltd"],
               ["2026", "Block of Flats · Futuless Manor Estate", "Lifecamp, Abuja"],
             ].map(([y, t, p]) => (
               <li key={t} className="grid grid-cols-[auto_1fr_auto] items-baseline gap-6 py-5">
